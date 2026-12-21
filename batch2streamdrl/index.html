@@ -122,6 +122,13 @@
             color: #888;
             font-style: italic;
         }
+
+        /* Before/after clips stack on phones, so the arrow points down */
+        @media (max-width: 575.98px) {
+            .rollout-arrow {
+                transform: rotate(90deg);
+            }
+        }
     </style>
 
     <!-- MathJax for LaTeX rendering -->
@@ -441,6 +448,70 @@
                         meaningfully improves most checkpoints. S2AC also keeps a per-domain entropy-tuning burden
                         that SDAC does not.</li>
                 </ul>
+            </div>
+
+            <!-- ROLLOUTS -->
+            <div class="col-12 pt-4">
+                <h4 class="text-center pb-2">Finetuning in Motion: <code>walker-run</code></h4>
+                <div class="mx-auto" style="max-width:960px;">
+                    <p>
+                        A policy pre-trained in batch runs well on the original walker, but loses much of its return
+                        once the dynamics are perturbed. Streaming finetuning with SDAC recovers a large part of it.
+                    </p>
+                    <h6 class="text-center pt-2 pb-2">Original dynamics: <code>walker-run-v0</code></h6>
+                    <div class="row g-3 mx-0 justify-content-center">
+                        <div class="col-12 col-sm-5">
+                            <div class="border rounded bg-white p-2 h-100 text-center">
+                                <img src="gifs/walker-run_pretrained.gif" class="img-fluid rounded" width="480" height="360" loading="lazy"
+                                    alt="Pre-trained policy running on walker-run with the original dynamics" />
+                                <div class="pt-2 text-center"><strong>After batch pre-training</strong><br /><small>Episode return: 751</small></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- walker-run-v0-p1 -->
+                    <h6 class="text-center pt-4 pb-2">Perturbed dynamics: <code>walker-run-v0-p1</code></h6>
+                    <div class="row g-3 mx-0 align-items-center justify-content-center">
+                        <div class="col-12 col-sm-5">
+                            <div class="border rounded bg-white p-2 h-100 text-center">
+                                <img src="gifs/walker-run-p1_before.gif" class="img-fluid rounded" width="480" height="360" loading="lazy"
+                                    alt="Pre-trained policy on walker-run-v0-p1 before streaming finetuning" />
+                                <div class="pt-2 text-center"><strong>Before finetuning</strong><br /><small>Episode return: 325</small></div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-1 text-center fs-3 rollout-arrow">&rarr;</div>
+                        <div class="col-12 col-sm-5">
+                            <div class="border rounded bg-white p-2 h-100 text-center">
+                                <img src="gifs/walker-run-p1_after.gif" class="img-fluid rounded" width="480" height="360" loading="lazy"
+                                    alt="Policy on walker-run-v0-p1 after 5M steps of streaming finetuning with SDAC" />
+                                <div class="pt-2 text-center"><strong>After 5M streaming steps</strong><br /><small>Episode return: <strong>528</strong></small></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- walker-run-v0-p2 -->
+                    <h6 class="text-center pt-4 pb-2">Perturbed dynamics: <code>walker-run-v0-p2</code></h6>
+                    <div class="row g-3 mx-0 align-items-center justify-content-center">
+                        <div class="col-12 col-sm-5">
+                            <div class="border rounded bg-white p-2 h-100 text-center">
+                                <img src="gifs/walker-run-p2_before.gif" class="img-fluid rounded" width="480" height="360" loading="lazy"
+                                    alt="Pre-trained policy on walker-run-v0-p2 before streaming finetuning" />
+                                <div class="pt-2 text-center"><strong>Before finetuning</strong><br /><small>Episode return: 190</small></div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-1 text-center fs-3 rollout-arrow">&rarr;</div>
+                        <div class="col-12 col-sm-5">
+                            <div class="border rounded bg-white p-2 h-100 text-center">
+                                <img src="gifs/walker-run-p2_after.gif" class="img-fluid rounded" width="480" height="360" loading="lazy"
+                                    alt="Policy on walker-run-v0-p2 after 5M steps of streaming finetuning with SDAC" />
+                                <div class="pt-2 text-center"><strong>After 5M streaming steps</strong><br /><small>Episode return: <strong>588</strong></small></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-center pt-3"><small>Each clip shows the first 10 s of a single 25 s episode; the
+                            return refers to the full episode.</small></p>
+                </div>
             </div>
         </div>
     </div>
